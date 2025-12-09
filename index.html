@@ -3,105 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>/// CYBERGRID AUDITS: BUG BOUNTY REPORTS ///</title>
+    <title>/// REPORT TEMPLATE ///</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
     
     <style>
-        /* CSS Variables for the Cyberpunk Color Scheme */
+        /* CSS Variables */
         :root {
-            --bg-color: #0d0d0d; /* Deep Black/Dark Grey */
-            --text-color: #E0E0E0; /* Off-White/Light Grey */
-            --accent-green: #00FF8C; /* Neon Green */
-            --accent-cyan: #00D9FF; /* Neon Cyan */
-            --code-bg: #1a1a1a; /* Darker background */
-            --border-color: #2e2e2e; /* Subtle dividing lines */
+            --bg-color: #0c0c16; /* Very Dark Blue-Black */
+            --text-color: #f1f1f1; /* Near White */
+            --subtle-text: #a8a8c0; /* Light Grey-Blue for body text */
+            --accent-green: #00FF8C; /* Neon Green (for code and links) */
+            --accent-cyan: #00D9FF; /* Neon Cyan (for headers) */
+            --code-bg: #1a1a2e; /* Darker blue background for code blocks */
+            --border-color: #38385e; /* Section divider color */
         }
 
         /* --- GLOBAL STYLES --- */
         body {
             font-family: 'Roboto Mono', monospace;
             background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
+            color: var(--subtle-text);
+            line-height: 1.7;
             margin: 0;
-            padding: 50px 20px;
+            padding: 0;
             display: flex;
             justify-content: center;
-            align-items: flex-start;
-            min-height: 100vh;
         }
 
-        .terminal-window {
+        .container {
             width: 100%;
-            max-width: 700px; 
-            padding: 30px;
-            border: 2px solid var(--accent-cyan);
-            background-color: var(--code-bg);
-            box-shadow: 0 0 25px rgba(0, 217, 255, 0.5); /* Stronger neon glow for the main page */
-            text-align: center;
+            max-width: 950px; /* Wider content area */
+            padding: 40px 30px;
+            box-sizing: border-box;
+        }
+        
+        /* --- HEADER & METADATA --- */
+        header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        .header-title {
+            font-size: 2.5em;
+            color: var(--accent-cyan);
+            text-shadow: 0 0 8px rgba(0, 217, 255, 0.4);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .metadata {
+            color: var(--accent-green);
+            font-size: 0.9em;
+        }
+        
+        .metadata strong {
+            color: var(--text-color);
+        }
+        
+        .metadata span {
+            margin-right: 20px;
         }
 
         /* --- HEADINGS --- */
-        h1 {
-            font-size: 1.8em;
-            color: var(--accent-green);
-            text-shadow: 0 0 10px rgba(0, 255, 140, 0.7);
-            margin-bottom: 20px;
-        }
-
         h2 {
-            font-size: 1.2em;
-            color: var(--accent-cyan);
-            border-bottom: 1px dashed var(--border-color);
-            padding-bottom: 10px;
-            margin-top: 40px;
-        }
-
-        p {
-            font-size: 1em;
-            color: var(--text-color);
-            margin-bottom: 25px;
-        }
-
-        /* --- PROMPT/CURSOR EFFECT --- */
-        .prompt {
             color: var(--accent-green);
-            font-weight: bold;
-            display: block;
-            margin-top: 30px;
+            font-size: 1.6em;
+            margin-top: 50px;
+            border-left: 5px solid var(--accent-green);
+            padding-left: 15px;
+            font-weight: 700;
         }
 
-        .cursor {
-            color: var(--accent-cyan);
-            animation: blink 1s infinite;
+        h3 {
+            color: var(--text-color);
+            font-size: 1.2em;
+            margin-top: 30px;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        /* --- CODE BLOCKS & PRE --- */
+        pre {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            overflow-x: auto;
+            border-radius: 4px;
+            margin: 20px 0;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
         }
         
-        @keyframes blink {
-            50% { opacity: 0; }
+        code {
+            color: var(--accent-green);
+            font-size: 0.9em;
         }
-
+        
+        /* --- BLOCKQUOTE --- */
+        blockquote {
+            border-left: 3px solid var(--accent-cyan);
+            background-color: #12122b;
+            margin: 25px 0;
+            padding: 15px 25px;
+            font-style: italic;
+            color: var(--text-color);
+        }
+        
+        /* --- LISTS --- */
+        ul, ol {
+            padding-left: 25px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        
+        /* --- EMPHASIS & LINKS --- */
+        strong {
+            color: var(--text-color);
+        }
+        
+        a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+            color: var(--accent-green);
+        }
+        
+        .severity-tag {
+            background-color: #ff3333; /* Critical Red */
+            color: white;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
 
-    <div class="terminal-window">
+    <div class="container">
         
-        <h1>/// CYBERGRID AUDITS // ENTRY POINT V1.0 ///</h1>
-        
-        <h2>Bug Bounty Operations Log</h2>
+        <header>
+            <div class="metadata">
+                <span>// **TARGET:** [TARGET NAME HERE]</span>
+                <span>// **DATE:** [YYYY-MM-DD]</span>
+            </div>
+            <h1 class="header-title">[REPORT TITLE HERE]: [VULNERABILITY TYPE]</h1>
+        </header>
+
+        <h2>🚨 The Vulnerability</h2>
         
         <p>
-            **STATUS:** Awaiting further network penetration reports.<br>
-            **DATABASE:** Currently **[EMPTY]**. No write-ups logged yet.<br>
-            **INITIATION:** Prepare exploitation documentation for transmission.
+            **Severity:** <span class="severity-tag">[SEVERITY]</span><br>
+            **Payout:** 💰 <a href="#">[BOUNTY AMOUNT]</a>
         </p>
 
-        <p class="prompt">
-            > Initializing scan_network... [COMPLETE]<br>
-            > Awaiting new vulnerability disclosures.<span class="cursor">_</span>
-        </p>
+        <blockquote>
+            “Insert a compelling quote or summary about the hack here.”
+        </blockquote>
+
+        <h2>⚙️ Exploitation Walkthrough</h2>
         
-    </div>
+        <h3>Phase 1: [Recon/Discovery]</h3>
+        <h3>Phase 2: [Payload/Injection]</h3>
+        <p><strong>Request Example:</strong></p>
+        <pre><code>
+// INSERT CODE OR REQUESTS HERE
+        </code></pre>
+        
+        <h3>Phase 3: [Impact/The Score]</h3>
+        <h2>🛡️ Remediation Recommendations</h2>
+        
+        <ol>
+            <li>[Recommendation 1]</li>
+            <li>[Recommendation 2]</li>
+            <li>[Recommendation 3]</li>
+        </ol>
+
+        <h2>💬 Conclusion</h2>
+        </div>
 
 </body>
 </html>
