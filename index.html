@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>/// CYBERGRID AUDITS: BUG BOUNTY REPORTS ///</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables for the Cyberpunk Color Scheme */
+        :root {
+            --bg-color: #0d0d0d; /* Deep Black/Dark Grey */
+            --text-color: #E0E0E0; /* Off-White/Light Grey */
+            --accent-green: #00FF8C; /* Neon Green */
+            --accent-cyan: #00D9FF; /* Neon Cyan */
+            --code-bg: #1a1a1a; /* Darker background */
+            --border-color: #2e2e2e; /* Subtle dividing lines */
+        }
+
+        /* --- GLOBAL STYLES --- */
+        body {
+            font-family: 'Roboto Mono', monospace;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 50px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .terminal-window {
+            width: 100%;
+            max-width: 700px; 
+            padding: 30px;
+            border: 2px solid var(--accent-cyan);
+            background-color: var(--code-bg);
+            box-shadow: 0 0 25px rgba(0, 217, 255, 0.5); /* Stronger neon glow for the main page */
+            text-align: center;
+        }
+
+        /* --- HEADINGS --- */
+        h1 {
+            font-size: 1.8em;
+            color: var(--accent-green);
+            text-shadow: 0 0 10px rgba(0, 255, 140, 0.7);
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 1.2em;
+            color: var(--accent-cyan);
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+
+        p {
+            font-size: 1em;
+            color: var(--text-color);
+            margin-bottom: 25px;
+        }
+
+        /* --- PROMPT/CURSOR EFFECT --- */
+        .prompt {
+            color: var(--accent-green);
+            font-weight: bold;
+            display: block;
+            margin-top: 30px;
+        }
+
+        .cursor {
+            color: var(--accent-cyan);
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="terminal-window">
+        
+        <h1>/// CYBERGRID AUDITS // ENTRY POINT V1.0 ///</h1>
+        
+        <h2>Bug Bounty Operations Log</h2>
+        
+        <p>
+            **STATUS:** Awaiting further network penetration reports.<br>
+            **DATABASE:** Currently **[EMPTY]**. No write-ups logged yet.<br>
+            **INITIATION:** Prepare exploitation documentation for transmission.
+        </p>
+
+        <p class="prompt">
+            > Initializing scan_network... [COMPLETE]<br>
+            > Awaiting new vulnerability disclosures.<span class="cursor">_</span>
+        </p>
+        
+    </div>
+
+</body>
+</html>
